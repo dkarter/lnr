@@ -6,19 +6,23 @@ on:
       - main
   pull_request:
 
-permissions:
-  artifact-metadata: write
-  attestations: write
-  contents: write
-  id-token: write
-  pull-requests: write
+permissions: {}
+
+# Release runs wait for each other instead of being cancelled. The "-caller"
+# suffix keeps this group distinct from the called pages workflow.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-caller
+  cancel-in-progress: false
 
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
     steps:
       - name: Checkout
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up Go
         # v7.0.0 is an immutable release.
@@ -31,9 +35,12 @@ jobs:
 
   website:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
     steps:
       - name: Checkout
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
@@ -55,9 +62,15 @@ jobs:
     if: ${{ github.event_name == 'push' }}
     needs: [test, website]
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      artifact-metadata: write
+      attestations: write
+      contents: write
+      id-token: write
+      pull-requests: write
     outputs:
       release_created: ${{ steps.release.outputs.release_created }}
-      tag_name: ${{ steps.release.outputs.tag_name }}
     steps:
       - name: Generate release app token
         id: release_app_token
@@ -81,7 +94,7 @@ jobs:
       # Build and upload binaries if a release was created
       - name: Checkout
         if: ${{ steps.release.outputs.release_created }}
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
@@ -91,6 +104,8 @@ jobs:
         uses: actions/setup-go@v7.0.0
         with:
           go-version: '1.26.5'
+          # The release job publishes binaries, so it never restores a cache.
+          cache: false
 
       - name: Run GoReleaser
         if: ${{ steps.release.outputs.release_created }}

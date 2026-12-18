@@ -89,7 +89,13 @@ description = "Build stable and development documentation"
 run = "aube --dir website install --frozen-lockfile && ./scripts/build-versioned-website.sh"
 
 [tools]
+arbitre = "3.1.0"
 aube = "2.2.12"
 go = "1.26.5"
 goreleaser = "2"
+hk = "2.17.0"
 node = "24"
+shellcheck = "0.12.0"
+
+[hooks]
+postinstall = "hk install --mise"

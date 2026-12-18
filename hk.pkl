@@ -1,0 +1,27 @@
+amends "package://github.com/jdx/hk/releases/download/v2.17.0/hk@2.17.0#/Config.pkl"
+
+local linters = new Mapping<String, Step> {
+  ["arbitre"] {
+    glob = List(".github/workflows/*.yaml", ".github/workflows/*.yml", ".github/dependabot.y*ml", "**/action.yml", "**/action.yaml")
+    batch = true
+    diagnostic_format = "sarif"
+    check = "arbitre --format sarif {{files}}"
+    check_diff = "hk util sarif-diff -- arbitre --format sarif {{files}}"
+    fix = "arbitre --fix {{files}}"
+  }
+}
+
+hooks {
+  ["pre-commit"] {
+    fix = true
+    stash = "git"
+    steps = linters
+  }
+  ["check"] {
+    steps = linters
+  }
+  ["fix"] {
+    fix = true
+    steps = linters
+  }
+}
