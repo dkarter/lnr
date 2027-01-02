@@ -42,6 +42,48 @@ checksum = "sha256:90d7462c40342aff12c4205a388a400aa91ebeda896801b99ade879dbbd8f
 url = "https://github.com/jdx/arbitre/releases/download/v3.1.0/arbitre_3.1.0_windows_amd64.zip"
 signer = "sigstore-oidc:https://github.com/jdx/arbitre/.github/workflows/release-v3.yaml"
 
+[[tools.aube]]
+version = "2.15.0"
+backend = "packslip:github.com/aubepkg/aube"
+specifiers = ["2.15.0"]
+unsupported_platforms = ["macos-x64"]
+
+[tools.aube."platforms.linux-arm64"]
+checksum = "sha256:9fd8d4bc89aba6c8088d12c66ebf480ba46a0f983a9771b6524bc454ddedc19d"
+url = "https://github.com/aubepkg/aube/releases/download/v2.15.0/aube-v2.15.0-aarch64-unknown-linux-gnu.tar.gz"
+signer = "sigstore-oidc:https://github.com/aubepkg/aube/.github/workflows/release.yml"
+repository_ids = { repository = "1214542327" }
+
+[tools.aube."platforms.linux-arm64-musl"]
+checksum = "sha256:a9a5e29e1fcc7b6f0a6e10f3ebf034c1c96500a6508a19ddeb6a66b03f081354"
+url = "https://github.com/aubepkg/aube/releases/download/v2.15.0/aube-v2.15.0-aarch64-unknown-linux-musl.tar.gz"
+signer = "sigstore-oidc:https://github.com/aubepkg/aube/.github/workflows/release.yml"
+repository_ids = { repository = "1214542327" }
+
+[tools.aube."platforms.linux-x64"]
+checksum = "sha256:21358d8ed40db6c379ddaf14156fd03be8628835762d3eae3b5fa9403a8776cd"
+url = "https://github.com/aubepkg/aube/releases/download/v2.15.0/aube-v2.15.0-x86_64-unknown-linux-gnu.tar.gz"
+signer = "sigstore-oidc:https://github.com/aubepkg/aube/.github/workflows/release.yml"
+repository_ids = { repository = "1214542327" }
+
+[tools.aube."platforms.linux-x64-musl"]
+checksum = "sha256:a35f8cef0a4c2dc18bab5af98ae035899818b29fed1b84dcd6ce4a5ed8a95f73"
+url = "https://github.com/aubepkg/aube/releases/download/v2.15.0/aube-v2.15.0-x86_64-unknown-linux-musl.tar.gz"
+signer = "sigstore-oidc:https://github.com/aubepkg/aube/.github/workflows/release.yml"
+repository_ids = { repository = "1214542327" }
+
+[tools.aube."platforms.macos-arm64"]
+checksum = "sha256:78d2f52fd97397283ba61c34bdbf4f13335d7c77c5b1cf8d0f18e0970d7d175c"
+url = "https://github.com/aubepkg/aube/releases/download/v2.15.0/aube-v2.15.0-aarch64-apple-darwin.tar.gz"
+signer = "sigstore-oidc:https://github.com/aubepkg/aube/.github/workflows/release.yml"
+repository_ids = { repository = "1214542327" }
+
+[tools.aube."platforms.windows-x64"]
+checksum = "sha256:2abb6a728f00270e643b2291e1cabfb942474383171f1a1e68e975a1f206a0f1"
+url = "https://github.com/aubepkg/aube/releases/download/v2.15.0/aube-v2.15.0-x86_64-pc-windows-msvc.zip"
+signer = "sigstore-oidc:https://github.com/aubepkg/aube/.github/workflows/release.yml"
+repository_ids = { repository = "1214542327" }
+
 [[tools.hk]]
 version = "2.17.0"
 backend = "packslip:github.com/jdx/hk"
